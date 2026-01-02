@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>قصة حبنا ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .hidden { display: none; }
+    header { padding: 40px 20px; }
+    h1 { font-size: 2.6rem; }
+    .names {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.2rem;
+      margin-top: 10px;
+    }
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      margin: 20px auto;
+      max-width: 750px;
+    }
+    button {
+      background: white;
+      color: #ff4d6d;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .gallery img, .gallery video {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+    .event {
+      border-right: 4px solid white;
+      padding: 10px;
+      margin: 10px 0;
+      text-align: right;
+    }
+    /* قلوب */
+    .heart {
+      position: fixed;
+      color: #ffccd5;
+      font-size: 20px;
+      animation: floatUp 6s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+    /* قلب على شكل اسم */
+    .name-heart {
+      position: absolute;
+      color: #fff;
+      font-size: 18px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    #surpriseMsg {
+      font-size: 1.4rem;
+      line-height: 2.2rem;
+      animation: fadeIn 3s forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- شاشة القفل -->
+<div id="lock" class="card">
+  <h1>🎁 مفاجأة خاصة</h1>
+  <p>الموقع ده مش هيفتح غير في يوم مميز ❤️</p>
+  <input type="text" id="dateBox" placeholder="اكتب 20/6" style="padding:12px;border-radius:15px;border:none;width:160px;text-align:center;" />
+  <br><br>
+  <button onclick="unlock()">فتح</button>
+  <p id="error"></p>
+</div>
+
+<!-- المحتوى -->
+<div id="content" class="hidden">
+  <audio id="music" src="love.mp3" autoplay loop></audio>
+
+  <header>
+    <h1>قصة حبنا 💕</h1>
+    <div class="names">ماركو ❤️ مارينا</div>
+    <p id="counter"></p>
+  </header>
+
+  <div class="card">
+    <h2>📸 روم الصور</h2>
+    <div class="gallery">
+      <img src="photo3.jpg">
+      <img src="photo4.jpg">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎥 روم الفيديوهات</h2>
+    <video id="autoVideo" src="video1.mp4" controls muted></video>
+  </div>
+
+  <div class="card">
+    <h2>🕰️ أهم الأحداث</h2>
+    <div class="event">📅 يوم ما اتعرفنا</div>
+    <div class="event">💬 أول كلام طويل</div>
+    <div class="event">❤️ أول اعتراف</div>
+  </div>
+
+  <div class="card">
+    <button onclick="bigSurprise()">اضغطي هنا 🥹</button>
+    <div id="surpriseMsg"></div>
+  </div>
+</div>
+
+<script>
+const herName = 'مارينا';
+
+function unlock() {
+  const v = document.getElementById('dateBox').value.trim();
+  if (v === '2/3' || v === '2\\3') {
+    document.getElementById('lock').style.display = 'none';
+    document.getElementById('content').classList.remove('hidden');
+    startCounter();
+    heartsRain();
+    setTimeout(showNameHeart, 2000);
+    setTimeout(showLateMessage, 60000);
+    setTimeout(() => document.getElementById('autoVideo').play(), 3000);
+  } else {
+    document.getElementById('error').innerText = 'لسه بدري على المفاجأة 💔';
+  }
+}
+
+function startCounter() {
+  const start = new Date('2025-07-10T00:00:00');
+  setInterval(() => {
+    const now = new Date();
+    let diff = now - start;
+    const days = Math.floor(diff / (1000*60*60*24));
+    diff %= (1000*60*60*24);
+    const hours = Math.floor(diff / (1000*60*60));
+    diff %= (1000*60*60);
+    const mins = Math.floor(diff / (1000*60));
+    document.getElementById('counter').innerText = `⏳ معدي ${days} يوم ${hours} ساعة ${mins} دقيقة على حبنا`;
+  }, 1000);
+}
+
+function heartsRain() {
+  setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerText = '💖';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.bottom = '-20px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }, 300);
+}
+
+function showNameHeart() {
+  const container = document.createElement('div');
+  container.style.position = 'relative';
+  container.style.height = '300px';
+  document.body.appendChild(container);
+  const points = [
+    [150,40],[120,60],[180,60],[100,100],[200,100],[120,150],[180,150],[150,190]
+  ];
+  points.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'name-heart';
+    d.innerText = herName;
+    d.style.left = p[0] + 'px';
+    d.style.top = p[1] + 'px';
+    container.appendChild(d);
+  });
+}
+
+function bigSurprise() {
+  document.getElementById('surpriseMsg').innerText =
+    `يمكن اليوم عادي عند العالم…\nبس بالنسبة لي هو اليوم اللي ربنا فيه اختار قلبي ليكي ❤️\nأنا بحبك ومش ناوي أمشي أبداً.`;
+}
+
+function showLateMessage() {
+  alert('كنت مستني اللحظة دي علشان أقولك… إنتي الأمان ❤️');
+}
+</script>
+
+</body>
+</html>
